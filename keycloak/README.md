@@ -49,6 +49,50 @@ The `pathocore-web` client performs browser login. `pathocore-api` and
 identity claims, group membership and the PathoCore API audience to frontend
 tokens.
 
+## Two-factor authentication
+
+Every user of the realm must use a one-time password (TOTP) from an
+authenticator app (FreeOTP, Google Authenticator, Microsoft Authenticator).
+The realm templates configure it with Keycloak built-in features only:
+
+- `browser-otp` is the realm browser flow: an existing SSO cookie, or the
+  username/password form followed by the OTP form, both `REQUIRED`. A user
+  without OTP is asked to scan a QR code at the next login (required action
+  `CONFIGURE_TOTP`); afterwards every login asks for the code. Removing the
+  OTP from the account console only triggers the setup again.
+- `direct-grant-otp` is the realm direct grant flow: password grants must
+  include a valid `totp` parameter, so no client can obtain a token with a
+  password alone. `pathocore-web` has direct access grants disabled; it uses
+  the authorization code flow with PKCE.
+- OTP policy: TOTP, 6 digits, 30 seconds, `HmacSHA1`, codes not reusable.
+
+The APIs only accept bearer tokens issued to the frontend, so they inherit
+the second factor without changes. The PathoCore API administration client
+authenticates against the `master` realm and is not affected.
+
+A user who loses the device is recovered by an administrator: *Users* →
+user → *Credentials* → delete the OTP credential. The next login asks the
+user to register a new authenticator.
+
+### Existing realms
+
+Realm templates are only imported into an empty database, so DES and PROD
+need `keycloak/scripts/enable_mandatory_otp.sh` to receive the same settings.
+The script is idempotent and runs `kcadm.sh` inside the Keycloak container.
+Back up the Keycloak database first, then preview and apply:
+
+```bash
+bash keycloak/scripts/enable_mandatory_otp.sh --realm ciberisciii_datahub --engine podman \
+  --container <keycloak-container> --dry-run
+bash keycloak/scripts/enable_mandatory_otp.sh --realm ciberisciii_datahub --engine podman \
+  --container <keycloak-container>
+```
+
+By default it authenticates with the container `KC_BOOTSTRAP_ADMIN_*`
+variables; use `--admin-user` to log in as another master-realm administrator.
+To roll back, set the realm *Browser flow* and *Direct grant flow* bindings back
+to `browser` and `direct grant` in the admin console.
+
 ## Email theme
 
 The application-owned theme is mounted through `ADDONS.keycloak.MOUNTS`:
