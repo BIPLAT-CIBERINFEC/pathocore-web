@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
-- [#XX](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/XX) Require OTP (TOTP) two-factor authentication for every user of the PathoCore realm, disable password grants for `pathocore-web`, and add `keycloak/scripts/enable_mandatory_otp.sh` to apply it to existing realms.
+- [#46](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/46) Require OTP (TOTP) two-factor authentication for every user of the PathoCore realm, disable password grants for `pathocore-web`, and add `keycloak/scripts/enable_mandatory_otp.sh` to apply it to existing realms.
 - [#44](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/44) Add the `ciber-deploy-dev` workflow: continuous deployment to the development host through a self-hosted runner, gated by CI and by approval in the `dev` environment, with rollback.
 - [#40](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/40) Add a CI workflow that builds the Docker image and reports ESLint results.
 - [#23](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/23) Require review notes for rejected and revoked access requests
