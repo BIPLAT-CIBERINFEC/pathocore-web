@@ -79,17 +79,24 @@ user to register a new authenticator.
 Realm templates are only imported into an empty database, so DES and PROD
 need `keycloak/scripts/enable_mandatory_otp.sh` to receive the same settings.
 The script is idempotent and runs `kcadm.sh` inside the Keycloak container.
-Back up the Keycloak database first, then preview and apply:
+
+Like `scripts/smoke_test.sh`, it reads the deployment that `container_install.sh`
+generated: the realm comes from `KEYCLOAK_REALM` in `.env.<mode>.file`, and the
+Keycloak container is located through the Compose file with the selected
+engine. Pass the same `--engine` used to install. Back up the Keycloak database
+first, then preview and apply:
 
 ```bash
-bash keycloak/scripts/enable_mandatory_otp.sh --realm ciberisciii_datahub --engine podman \
-  --container <keycloak-container> --dry-run
-bash keycloak/scripts/enable_mandatory_otp.sh --realm ciberisciii_datahub --engine podman \
-  --container <keycloak-container>
+bash keycloak/scripts/enable_mandatory_otp.sh --engine podman --dry-run
+bash keycloak/scripts/enable_mandatory_otp.sh --engine podman
 ```
 
-By default it authenticates with the container `KC_BOOTSTRAP_ADMIN_*`
-variables; use `--admin-user` to log in as another master-realm administrator.
+Add `--test` for the test deployment. `--env_file`, `--compose_file`,
+`--realm` and `--container` override the detected values. By default the
+script authenticates with the container `KC_BOOTSTRAP_ADMIN_*` variables; use
+`--admin-user` to log in as another master-realm administrator (the password is
+read from `KCADM_PASSWORD` or prompted).
+
 To roll back, set the realm *Browser flow* and *Direct grant flow* bindings back
 to `browser` and `direct grant` in the admin console.
 
