@@ -68,7 +68,7 @@
     ".github/DJANGO_MIGRATIONS.md": "812f598c85b7f6766773819b42ba1dda4015388d34ce6f021e37d98f1238ada5",
     ".gitignore": "4687bfabf60bd21a7319463aefd76e67fd28b6093277df63b86f18e9e897a83b",
     "Dockerfile": "56b7c66efb13b7aeb7b0165f706839a180d5478c50682964db32d18432865733",
-    "LEAME.md": "e2496b5a93d6b78476ec3b9c228b53bb66ffa002f30c4674d24485bb48596887",
+    "LEAME.md": "4a78280e1a1b3abeb24bc41e56f6231e1975c2bf9057ddde90430cda749d7dcd",
     "README.md": "b8d9be644003d9ce821274d721e9571fc8c7ad448da2fee6181b195c41dcccdc",
     "conf/INSTALL_SETTINGS.md": "ca50fe8f4b1d15934ceb6788c6b9430f539f58fe7e2469dc477fffe4e5d1fa22",
     "conf/apache/00-logs.conf": "3c2ab4e693e528d2cad37c0c5bb0bc4511803a7f206b339182de192d4e398092",
@@ -84,7 +84,7 @@
     "conf/keycloak/realm-test.json": "26b3709507bdafc0cd78937caa36ce9e81025f397a5a0715c7282439a4abd125",
     "conf/mailpit/mailpit_production_settings.txt": "720b4ebcd3ee3765b7121bbdc8b5961dad0fb340b42d99513672b67f209db92d",
     "conf/mailpit/mailpit_test_settings.txt": "1da7b2dbf67d9a8296133c45ed4cafec0371446485f6c7900781e6814efb527d",
-    "container_install.sh": "1eeef1b26015a76d610e1f8128b5af0ba7a0540b70264e3015e3ebe9cf8cb2b7",
+    "container_install.sh": "af515ccd3ac49e36198a3e76c530f43a37dbc1fd4d8d70be2c0b1e6b5c346e78",
     "docker-compose.prod.yml": "e2e3f3da32e203bf52b2a4fea844cff6f3bc66e9c19224b9c53858fa30a944c8",
     "docker-compose.test.yml": "1241df016d69c8be11a7b0fa0b0ce3d470fcd5688e2165b542dc82708211f91c",
     "scripts/container_start.sh": "7f85e924a9b28f22a307a7a1dc36e1ee7ee93a827de3b27d99047646fbbcfa08",
@@ -92,6 +92,6 @@
     "src/pages/health.tsx": "a06dd776176715c23d5af1d2e2d3f4b86f36a8d0a449890de0b93ddcb9e0df24"
   },
   "source": "BU-ISCIII deployment standards",
-  "standard_revision": "985652744d68f3c0d57ee9caf311140754a4a481",
+  "standard_revision": "429f6f3519a72a60c109e0a337f0bd296b253c4a",
   "standard_version": "0.1.0"
 }
