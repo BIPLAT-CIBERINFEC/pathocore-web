@@ -58,7 +58,8 @@ jobs:
       # Environment secrets: masked in logs, never stored in the repository.
       DEPLOY_ROOT: ${{ secrets.DEPLOY_ROOT }}
       DEPLOY_HEALTH_URLS: ${{ secrets.DEPLOY_HEALTH_URLS }}
-      DEPLOY_MODE: ${{ vars.DEPLOY_MODE || 'test' }}
+      # No default: a wrong mode would replace the running deployment.
+      DEPLOY_MODE: ${{ vars.DEPLOY_MODE }}
       DEPLOY_ENGINE: ${{ vars.DEPLOY_ENGINE || 'docker' }}
       WEB_SHA: ${{ github.sha }}
       API_REF: ${{ inputs.api_ref || 'develop' }}
@@ -86,6 +87,23 @@ jobs:
             [ -z "$(git -C "$dir" status --porcelain --untracked-files=no)" ] \
               || { echo "::error::$repo has tracked local changes on the host"; exit 1; }
           done
+          # Production uses the protected settings kept on the host, outside Git.
+          # Resolve them before any checkout, for the upgrade and the rollback.
+          case "$DEPLOY_MODE" in
+            test) install_args="--test" ;;
+            production)
+              install_args=""
+              settings_dir="$DEPLOY_ROOT/pathocore-web/deployment/settings"
+              for component in pathocore-web pathocore-api mepram-omop-api apache keycloak; do
+                file="$settings_dir/${component}_production_settings.txt"
+                [ -f "$file" ] || file="$settings_dir/${component//-/_}_production_settings.txt"
+                [ -r "$file" ] || { echo "::error::Production settings for $component are missing on the host"; exit 1; }
+                install_args="$install_args --install_conf_map $component,$file"
+              done
+              ;;
+            *) echo "::error::DEPLOY_MODE must be test or production"; exit 1 ;;
+          esac
+          echo "INSTALL_ARGS=${install_args# }" >> "$GITHUB_ENV"
           echo "PREV_WEB=$(git -C "$DEPLOY_ROOT/pathocore-web" rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "PREV_API=$(git -C "$DEPLOY_ROOT/pathocore-api" rev-parse HEAD)" >> "$GITHUB_ENV"
 
@@ -101,9 +119,9 @@ jobs:
           set -euo pipefail
           git -C "$DEPLOY_ROOT/pathocore-api" checkout --quiet --detach "$API_SHA"
           git -C "$DEPLOY_ROOT/pathocore-web" checkout --quiet --detach "$WEB_SHA"
-          mode_flag=(); [ "$DEPLOY_MODE" = test ] && mode_flag=(--test)
+          read -r -a install_args <<< "$INSTALL_ARGS"
           cd "$DEPLOY_ROOT/pathocore-web"
-          bash container_install.sh "${mode_flag[@]}" --action upgrade \
+          bash container_install.sh "${install_args[@]}" --action upgrade \
             --engine "$DEPLOY_ENGINE" --git_revision current
 
       - name: Health checks
@@ -124,8 +142,8 @@ jobs:
           set -euo pipefail
           git -C "$DEPLOY_ROOT/pathocore-api" checkout --quiet --detach "$PREV_API"
           git -C "$DEPLOY_ROOT/pathocore-web" checkout --quiet --detach "$PREV_WEB"
-          mode_flag=(); [ "$DEPLOY_MODE" = test ] && mode_flag=(--test)
+          read -r -a install_args <<< "$INSTALL_ARGS"
           cd "$DEPLOY_ROOT/pathocore-web"
-          bash container_install.sh "${mode_flag[@]}" --action upgrade \
+          bash container_install.sh "${install_args[@]}" --action upgrade \
             --engine "$DEPLOY_ENGINE" --git_revision current
           echo "::warning::Deployment failed and was rolled back to web ${PREV_WEB:0:7}, api ${PREV_API:0:7}"
