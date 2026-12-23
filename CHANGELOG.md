@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
-- [#XX](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/XX) Sync the orchestrator with BU-ISCIII deployment standards 429f6f3: quiet Compose validation in the installer and updated `LEAME.md`.
+- [#48](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/48) Sync the orchestrator with BU-ISCIII deployment standards 429f6f3: quiet Compose validation in the installer and updated `LEAME.md`.
 - [#39](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/39) Sync the orchestrator with BU-ISCIII deployment standards 9856527 and record the standard revision in the scaffold state.
 - [#37](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/37) Migrate the web orchestrator to the BU-ISCIII deployment standard, including shared Keycloak configuration, Apache and Mailpit test services.
 - [#24](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/24) Simplify deployment environment variables
