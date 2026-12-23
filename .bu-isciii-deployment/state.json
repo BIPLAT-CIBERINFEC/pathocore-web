@@ -85,13 +85,13 @@
     "conf/mailpit/mailpit_production_settings.txt": "720b4ebcd3ee3765b7121bbdc8b5961dad0fb340b42d99513672b67f209db92d",
     "conf/mailpit/mailpit_test_settings.txt": "1da7b2dbf67d9a8296133c45ed4cafec0371446485f6c7900781e6814efb527d",
     "container_install.sh": "af515ccd3ac49e36198a3e76c530f43a37dbc1fd4d8d70be2c0b1e6b5c346e78",
-    "docker-compose.prod.yml": "e2e3f3da32e203bf52b2a4fea844cff6f3bc66e9c19224b9c53858fa30a944c8",
+    "docker-compose.prod.yml": "c90e0d4efa7bb5ede1febfaef78747e3da64a1dacba3fd1d9e632203b5c28e31",
     "docker-compose.test.yml": "1241df016d69c8be11a7b0fa0b0ce3d470fcd5688e2165b542dc82708211f91c",
     "scripts/container_start.sh": "7f85e924a9b28f22a307a7a1dc36e1ee7ee93a827de3b27d99047646fbbcfa08",
     "scripts/smoke_test.sh": "66699ad98e11516c627b606c6359a88b62e3458a9eed943e4a84b9107c266483",
     "src/pages/health.tsx": "a06dd776176715c23d5af1d2e2d3f4b86f36a8d0a449890de0b93ddcb9e0df24"
   },
   "source": "BU-ISCIII deployment standards",
-  "standard_revision": "429f6f3519a72a60c109e0a337f0bd296b253c4a",
+  "standard_revision": "7b290578fb9664348649ab5b678c63986e77d726",
   "standard_version": "0.1.0"
 }
