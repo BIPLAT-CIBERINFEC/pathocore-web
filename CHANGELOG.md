@@ -32,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Dependencies`
 
-- [#XX](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/XX) Update Next.js to 16.5.3, next-auth to 5.0.0-beta.32 and the remaining dependencies to their patched versions.
+- [#47](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/47) Update Next.js to 16.5.3, next-auth to 5.0.0-beta.32 and the remaining dependencies to their patched versions.
 
 ### `Deprecated`
 
