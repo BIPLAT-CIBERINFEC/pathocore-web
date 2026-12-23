@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- [#51](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/51) Remove the Docker build cache of the development host at the end of each successful `ciber-deploy-dev` run.
 - [#50](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/50) Sync the orchestrator with BU-ISCIII deployment standards 7b29057: Keycloak can reach host services, such as the SMTP relay, through `host.docker.internal`.
 - [#48](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/48) Sync the orchestrator with BU-ISCIII deployment standards 429f6f3: quiet Compose validation in the installer and updated `LEAME.md`.
 - [#49](https://github.com/BIPLAT-CIBERINFEC/pathocore-web/pull/49) Support production mode in `ciber-deploy-dev` with the protected settings of the host, and require an explicit `DEPLOY_MODE`.

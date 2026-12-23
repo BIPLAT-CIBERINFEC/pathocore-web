@@ -136,6 +136,16 @@ jobs:
             [ "$code" -ge 200 ] && [ "$code" -lt 400 ] || { echo "::error::health check $index failed (HTTP $code)"; exit 1; }
           done
 
+      - name: Remove the build cache
+        # Only the build cache: images, containers and volumes stay untouched.
+        # A cleanup problem must never fail or roll back a good deployment.
+        if: success() && env.DEPLOY_ENGINE == 'docker'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          docker builder prune --all --force | tail -n 1
+
       - name: Roll back to the previous commits
         if: failure() && env.PREV_WEB != ''
         run: |
